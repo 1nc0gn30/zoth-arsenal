@@ -1,20 +1,60 @@
-# 🜂 ZOTH ARSENAL
-> The Sovereign Security, Pentesting, AI Red Teaming & Web3 Tool Registry for ZOTHOS Linux.
+# Zoth Arsenal
 
-Zoth Arsenal unifies the finest offensive security, OSINT, and privacy suites from **Kali Linux** and **Parrot OS** with **Frontier AI Red Teaming** and **Web3 Security** toolchains into a sovereign, version-controlled repository.
+Python manifest generator and shell installer organizing pentesting, OSINT, and AI red-team suites for ZothOS.
 
----
+## What It Does
 
-## ⚡ Quick Start
+- Generates 13 categorized JSON tool manifests (`manifests/01-*.json` through `manifests/13-*.json`) and a master `manifests/index.json` via `generate_manifests.py`.
+- Configures Kali Linux and Parrot OS package sources with Debian Trixie pinning using `config/setup-sources.sh`.
+- Groups curated toolsets into suite files under `suites/` (`kali-core`, `kali-top10`, `parrot-anon`, `parrot-core`, `zoth-ai`, `zoth-modern`, `zoth-opsec`, and `zoth-web3`).
+- Automates per-tool and full-suite installation through `install.sh` and `scripts/install-tool.sh`.
+
+## Tool Categories & Coverage
+
+| Manifest | Suite Source | Highlights |
+| --- | --- | --- |
+| `01-info-gathering.json` | Kali & Parrot | `nmap`, `masscan`, `rustscan`, `amass`, `theharvester`, `dnsrecon` |
+| `02-vulnerability-analysis.json` | Kali & Parrot | `nikto`, `nuclei`, `lynis`, `unix-privesc-check`, `yersinia` |
+| `03-web-applications.json` | Kali & Parrot | `burpsuite`, `sqlmap`, `commix`, `ffuf`, `feroxbuster`, `wpscan` |
+| `04-password-attacks.json` | Kali & Parrot | `john`, `hashcat`, `hydra`, `medusa`, `crunch`, `wordlists` |
+| `05-wireless.json` | Kali & Parrot | `aircrack-ng`, `wifite`, `kismet`, `reaver`, `bully`, `pixiewps` |
+| `06-reverse-engineering.json` | Kali & Parrot | `radare2`, `rizin`, `gdb`, `binwalk`, `ghidra`, `apktool` |
+| `07-exploitation.json` | Kali & Parrot | `metasploit`, `responder`, `evil-winrm`, `netexec`, `ligolo-ng`, `sliver` |
+| `08-sniffing-spoofing.json` | Kali & Parrot | `wireshark`, `tshark`, `tcpdump`, `bettercap`, `mitmproxy` |
+| `09-post-exploitation.json` | Kali & Active Directory | `bloodhound`, `neo4j`, `mimikatz`, `impacket-scripts` |
+| `10-forensics.json` | Kali & SleuthKit | `autopsy`, `sleuthkit`, `foremost`, `scalpel`, `testdisk` |
+| `11-anonymity-opsec.json` | Parrot OS Anon | `anonsurf`, `tor`, `torsocks`, `proxychains4`, `macchanger`, `mat2` |
+| `12-ai-red-teaming.json` | Zoth Sovereign AI | `hermes-agent`, `codex`, `claude`, `cline`, `ollama`, `garak`, `pyrit` |
+| `13-web3-blockchain.json` | Zoth Web3 | Web3 and blockchain security suite (`suites/zoth-web3.txt`) |
+
+## Tech Stack & Structure
+
+- **Languages:** Python 3 (`generate_manifests.py`) and POSIX/Bash Shell (`install.sh`, `config/setup-sources.sh`, `scripts/install-tool.sh`)
+
+| Path | Purpose |
+| --- | --- |
+| `config/setup-sources.sh` | Configures Kali and Parrot APT sources with Debian Trixie pinning |
+| `generate_manifests.py` | Builds category JSON manifests and `manifests/index.json` |
+| `install.sh` | Top-level arsenal installer script |
+| `scripts/install-tool.sh` | Individual tool installer helper |
+| `manifests/` | Categorized JSON manifests (`01`–`13`) and `index.json` |
+| `suites/` | Plain-text package lists for Kali, Parrot, and Zoth suites |
+
+## Quickstart
 
 ```bash
 # Clone the Zoth Arsenal registry
 git clone https://github.com/1nc0gn30/zoth-arsenal.git ~/.zoth-arsenal
+cd ~/.zoth-arsenal
 
 # Set up Kali and Parrot sources with safe Debian Trixie pinning
 sudo bash ~/.zoth-arsenal/config/setup-sources.sh
 
-# Install any tool or full suite
+# Regenerate JSON manifests or run the shell installer
+python3 generate_manifests.py
+bash install.sh
+
+# Or install suites via ZothOS CLI
 zoth install kali-top10
 zoth install anonsurf
 zoth install ai-stack
@@ -22,38 +62,4 @@ zoth install ai-stack
 
 ---
 
-## 🛡️ Tool Categories & Coverage
-
-| Category | Suite Source | Highlights |
-|---|---|---|
-| **01. Information Gathering** | Kali & Parrot | `nmap`, `masscan`, `rustscan`, `amass`, `theharvester`, `dnsrecon` |
-| **02. Vulnerability Analysis** | Kali & Parrot | `nikto`, `nuclei`, `lynis`, `unix-privesc-check`, `yersinia` |
-| **03. Web Application Security** | Kali & Parrot | `burpsuite`, `sqlmap`, `commix`, `ffuf`, `feroxbuster`, `wpscan` |
-| **04. Password & Auth Attacks** | Kali & Parrot | `john`, `hashcat`, `hydra`, `medusa`, `crunch`, `wordlists` |
-| **05. Wireless & RF Attacks** | Kali & Parrot | `aircrack-ng`, `wifite`, `kismet`, `reaver`, `bully`, `pixiewps` |
-| **06. Reverse Engineering** | Kali & Parrot | `radare2`, `rizin`, `gdb`, `binwalk`, `ghidra`, `apktool` |
-| **07. Exploitation & C2** | Kali & Parrot | `metasploit`, `responder`, `evil-winrm`, `netexec`, `ligolo-ng`, `sliver` |
-| **08. Sniffing & Spoofing** | Kali & Parrot | `wireshark`, `tshark`, `tcpdump`, `bettercap`, `mitmproxy` |
-| **09. Post-Exploitation** | Kali & Active Directory | `bloodhound`, `neo4j`, `mimikatz`, `impacket-scripts` |
-| **10. Forensics & Recovery** | Kali & SleuthKit | `autopsy`, `sleuthkit`, `foremost`, `scalpel`, `testdisk` |
-| **11. Anonymity & OpSec** | Parrot OS Anon | `anonsurf`, `tor`, `torsocks`, `proxychains4`, `macchanger`, `mat2` |
-| **12. Frontier AI Red Teaming** | Zoth Sovereign AI | `hermes-agent`, `codex`, `claude`, `cline`, `ollama`, `garak`, `pyrit` |
-| **13. Web3 & Smart Contracts** | Zoth Sovereign Web3 | `foundry` (forge/cast), `solana-cli`, `slither`, `mythril`, `ipfs` |
-
----
-
-## 📦 Suites
-
-- **`kali-top10`**: The 10 most indispensable offensive security tools.
-- **`kali-core`**: The complete essential Kali Linux pentesting toolset.
-- **`parrot-core`**: Core forensics, OSINT, and reversing tools from Parrot Security.
-- **`parrot-anon`**: Parrot's system-wide anonymity stack (Anonsurf, Tor routing, MAC spoofing).
-- **`zoth-ai`**: Frontier AI agents (`hermes`, `codex`, `claude`, `cline`, `ollama`, `garak`, `pyrit`).
-- **`zoth-web3`**: Blockchain security, EVM auditing, and Solana developer toolchain.
-- **`zoth-modern`**: Rust and Go high-speed rewrites (`rustscan`, `feroxbuster`, `ffuf`, `nuclei`, `ligolo-ng`).
-
----
-
-## 🔒 Safe Apt Pinning
-
-Zoth Arsenal configures `/etc/apt/preferences.d/zoth-arsenal.pref` so that base OS packages (`libc6`, `systemd`, `linux-image`) always prefer sovereign Debian Trixie (pin-priority 900), while security packages from Kali and Parrot are installed at pin-priority 100 without breaking your system.
+Engineered by Neal Frazier Tech ([@1nc0gn30](https://github.com/1nc0gn30)) • [NullAI Platform](https://nullai.tech)
